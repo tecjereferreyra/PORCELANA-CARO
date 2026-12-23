@@ -355,10 +355,10 @@
     width: 10rem;
     height: auto;
     aspect-ratio: 4 / 5;
-    object-fit: cover;
+    object-fit: contain;
     margin-top: 0.8rem;
     border-radius: 4px;
-    background: var(--piedra-200);
+    background: #ffff;
 }
 
 .previa[hidden] {
@@ -386,9 +386,10 @@
     width: 6rem;
     height: auto;
     aspect-ratio: 4 / 5;
-    object-fit: cover;
+    object-fit: contain;
+    background: #ffff;
     border-radius: 4px;
-    background: var(--piedra-200);
+    
 }
 
 .fila-trabajo__datos h3 {
