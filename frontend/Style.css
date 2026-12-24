@@ -562,14 +562,14 @@ p {
 
 /* ---------- Pie ---------- */
 .pie {
-    padding: clamp(2.5rem, 6vw, 4rem) var(--margen);
+    padding: clamp(2.5rem, 6vw, 4rem) var(--margen) 1.5rem;
     background: var(--negro);
     color: var(--piedra-100);
 }
 
 .pie__interior {
     display: grid;
-    gap: 1.8rem;
+    gap: 2.2rem;
 }
 
 .pie__marca {
@@ -579,27 +579,51 @@ p {
 }
 
 .pie__texto {
+    max-width: 24em;
     margin-top: 0.3rem;
     color: var(--piedra-400);
 }
 
+/* Botón claro, para que resalte sobre el fondo oscuro */
+.pie .boton {
+    margin-top: 1.2rem;
+    border-color: var(--piedra-50);
+    background: var(--piedra-50);
+    color: var(--negro);
+}
+
+.pie .boton:hover {
+    border-color: var(--piedra-200);
+    background: var(--piedra-200);
+}
+
+.pie__titulo {
+    margin-bottom: 0.6rem;
+    font-size: 1rem;
+    letter-spacing: 0;
+}
+
 .pie__enlaces {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
+    overflow-wrap: anywhere; /* evita que el email desborde en celulares chicos */
 }
 
 .pie__enlaces a {
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
+    padding: 0.35rem 0; /* más fácil de tocar con el dedo */
+    color: var(--piedra-200);
+    text-decoration: none;
+}
+
+.pie__enlaces a:hover,
+.pie__enlaces a:focus-visible {
+    color: var(--blanco);
     text-decoration: underline;
-    text-decoration-color: var(--grafito);
     text-underline-offset: 0.3em;
-    transition: text-decoration-color 0.15s;
 }
 
 .pie__icono {
@@ -613,14 +637,21 @@ p {
     stroke-linejoin: round;
 }
 
-.pie__enlaces a:hover,
-.pie__enlaces a:focus-visible {
-    text-decoration-color: var(--piedra-50);
+.pie__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--grafito);
+    font-size: 0.88rem;
+    color: var(--piedra-400);
 }
 
 .pie :focus-visible {
     outline-color: var(--piedra-50);
 }
+
 
 /* Acceso discreto al panel, al pie del pie de página */
 .pie__acceso {
@@ -729,9 +760,14 @@ p {
         grid-template-columns: 1fr 1fr;
     }
 
-    .pie__interior {
-        grid-template-columns: 1fr auto;
-        align-items: end;
+     .pie .pie__interior {
+        grid-template-columns: 1.5fr 0.8fr 1fr;
+        align-items: start;
+        column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    }
+
+    .pie__legal {
+        grid-column: 1 / -1;
     }
 }
 
