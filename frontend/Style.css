@@ -572,85 +572,95 @@ p {
     height: 1px;
     overflow: hidden;
 }
-
 /* ---------- Pie ---------- */
 .pie {
-    padding: clamp(2.5rem, 6vw, 4rem) var(--margen);
-    background: var(--negro);
-    color: var(--piedra-100);
-}
-
-.pie__interior {
     display: grid;
-    gap: 1.8rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding: clamp(3rem, 7vw, 4.5rem) var(--margen) 2rem;
+    background: var(--negro);
+    color: var(--piedra-50);
+    scroll-margin-top: var(--alto-cabecera);
 }
 
-.pie__marca {
-    font-size: 1.5rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-}
+.pie__titulo { font-size: clamp(1.9rem, 4.6vw, 2.8rem); }
 
 .pie__texto {
-    margin-top: 0.3rem;
-    color: var(--piedra-400);
+    margin-top: 0.7rem;
+    color: var(--piedra-200);
 }
 
 .pie__enlaces {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
+    border-top: 1px solid var(--grafito);
 }
 
 .pie__enlaces a {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 1rem;
+    min-height: 68px;
+    padding: 0.7rem 0.25rem;
+    border-bottom: 1px solid var(--grafito);
+    text-decoration: none;
+}
+
+.pie__enlaces strong {
+    display: block;
+    font-weight: 500;
+}
+
+.pie__dato {
+    display: block;
+    color: var(--piedra-200);
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+}
+
+.pie__enlaces a:hover .pie__dato,
+.pie__enlaces a:focus-visible .pie__dato {
     text-decoration: underline;
-    text-decoration-color: var(--grafito);
     text-underline-offset: 0.3em;
-    transition: text-decoration-color 0.15s;
 }
 
 .pie__icono {
-    width: 1.3rem;
-    height: 1.3rem;
+    width: 1.6rem;
+    height: 1.6rem;
     flex: none;
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.6;
+    stroke-width: 1.4;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
 
-.pie__enlaces a:hover,
-.pie__enlaces a:focus-visible {
-    text-decoration-color: var(--piedra-50);
-}
-
-.pie :focus-visible {
-    outline-color: var(--piedra-50);
-}
-
-/* Acceso discreto al panel, al pie del pie de página */
-.pie__acceso {
-    grid-column: 1 / -1;
-    padding-top: 1.2rem;
-    border-top: 1px solid var(--grafito);
-    font-size: 0.88rem;
+.pie__cierre {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 2rem;
+    font-size: 0.9rem;
     color: var(--piedra-400);
 }
 
-.pie__acceso a {
-    text-underline-offset: 0.3em;
+.pie__cierre a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
 }
 
-.pie__acceso a:hover,
-.pie__acceso a:focus-visible {
-    color: var(--piedra-50);
+.pie a:focus-visible { outline-color: var(--piedra-50); }
+
+.solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 /* ---------- Ficha de un trabajo (trabajo.html) ---------- */
@@ -742,10 +752,8 @@ p {
              grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
 
-    .pie__interior {
-        grid-template-columns: 1fr auto;
-        align-items: end;
-    }
+      .pie { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+    .pie__cierre { grid-column: 1 / -1; }
 }
 
 @media (min-width: 960px) {
