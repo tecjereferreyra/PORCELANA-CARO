@@ -561,63 +561,60 @@ p {
 }
 /* ---------- Pie ---------- */
 .pie {
-    padding: clamp(3rem, 7vw, 4.5rem) var(--margen) 2.5rem;
-    border-top: 1px solid var(--piedra-200);
-    background: var(--piedra-100);
-    text-align: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding: clamp(3rem, 7vw, 4.5rem) var(--margen) 2rem;
+    background: var(--negro);
+    color: var(--piedra-50);
+    scroll-margin-top: var(--alto-cabecera);
 }
 
-.pie__marca {
-    font-size: 1.5rem;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-}
+.pie__titulo { font-size: clamp(1.9rem, 4.6vw, 2.8rem); }
 
 .pie__texto {
-    margin-top: 0.3rem;
-    color: var(--grafito);
-}
-
-/* Rayita fina, igual que en las tarjetas de la galería */
-.pie__texto::after {
-    content: "";
-    display: block;
-    width: 2.5rem;
-    height: 1px;
-    margin: 1.5rem auto;
-    background: var(--piedra-400);
+    margin-top: 0.7rem;
+    color: var(--piedra-200);
 }
 
 .pie__enlaces {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem 2rem;
     margin: 0;
     padding: 0;
     list-style: none;
+    border-top: 1px solid var(--grafito);
 }
 
 .pie__enlaces a {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 0.5rem;
-    min-height: 44px; /* cómodo para tocar con el dedo */
-    color: var(--grafito);
+    gap: 1rem;
+    min-height: 68px;
+    padding: 0.7rem 0.25rem;
+    border-bottom: 1px solid var(--grafito);
     text-decoration: none;
 }
 
-.pie__enlaces a:hover,
-.pie__enlaces a:focus-visible {
-    color: var(--negro);
+.pie__enlaces strong {
+    display: block;
+    font-weight: 500;
+}
+
+.pie__dato {
+    display: block;
+    color: var(--piedra-200);
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+}
+
+.pie__enlaces a:hover .pie__dato,
+.pie__enlaces a:focus-visible .pie__dato {
     text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.35em;
+    text-underline-offset: 0.3em;
 }
 
 .pie__icono {
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1.6rem;
+    height: 1.6rem;
     flex: none;
     fill: none;
     stroke: currentColor;
@@ -625,22 +622,32 @@ p {
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-/* Acceso discreto al panel, al pie del pie de página */
-.pie__acceso {
-    grid-column: 1 / -1;
-    padding-top: 1.2rem;
-    border-top: 1px solid var(--grafito);
-    font-size: 0.88rem;
+
+.pie__cierre {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 2rem;
+    font-size: 0.9rem;
     color: var(--piedra-400);
 }
 
-.pie__acceso a {
-    text-underline-offset: 0.3em;
+.pie__cierre a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
 }
 
-.pie__acceso a:hover,
-.pie__acceso a:focus-visible {
-    color: var(--piedra-50);
+.pie a:focus-visible { outline-color: var(--piedra-50); }
+
+.solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 /* ---------- Ficha de un trabajo (trabajo.html) ---------- */
@@ -732,15 +739,8 @@ p {
         grid-template-columns: 1fr 1fr;
     }
 
-     .pie .pie__interior {
-        grid-template-columns: 1.5fr 0.8fr 1fr;
-        align-items: start;
-        column-gap: clamp(1.5rem, 4vw, 3.5rem);
-    }
-
-    .pie__legal {
-        grid-column: 1 / -1;
-    }
+      .pie { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+    .pie__cierre { grid-column: 1 / -1; }
 }
 
 @media (min-width: 960px) {
