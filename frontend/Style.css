@@ -461,6 +461,7 @@ p {
 
 .campo--fila {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.1rem;
 }
 
@@ -497,7 +498,19 @@ p {
     resize: vertical;
     min-height: 120px;
 }
+.campo input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    min-height: calc(2.8rem + 2px);
+}
 
+.campo input[type="date"]::-webkit-date-and-time-value {
+    margin: 0;
+    text-align: left;
+}
 .campo input:focus,
 .campo select:focus,
 .campo textarea:focus {
@@ -726,7 +739,7 @@ p {
 /* ---------- Pantallas más grandes ---------- */
 @media (min-width: 720px) {
     .campo--fila {
-        grid-template-columns: 1fr 1fr;
+             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
 
     .pie__interior {
